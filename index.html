@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger King - Faça seu Pedido</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hamburger"></i>
+                <h1>SAKE</h1>
+            </div>
+            <p class="subtitulo">Hamburgueria Artesanal</p>
+        </div>
+    </header>
+
+    <!-- STATUS LOJA -->
+    <div class="status-loja" id="statusLoja">
+        <span class="indicador"></span>
+        <span class="texto">Verificando horário...</span>
+    </div>
+
+    <!-- MENU DE HAMBURGUERES -->
+    <main class="container">
+
+        <section class="secao-cardapio">
+            <h2 class="titulo-secao">
+                <i class="fas fa-utensils"></i>
+                Nosso Cardápio
+            </h2>
+
+            <div class="grid-hamburgueres">
+
+                <!-- X-BURGER -->
+                <div class="card-hamburguer">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="X-Burger">
+                    <div class="info">
+                        <h3>X-Burger</h3>
+                        <p class="descricao">Pão, carne, queijo e molho especial</p>
+                        <p class="preco">R$ 18,00</p>
+                        <button onclick="abrirModal('X-Burger', 18)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- X-SALADA -->
+                <div class="card-hamburguer">
+                    <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=400" alt="X-Salada">
+                    <div class="info">
+                        <h3>X-Salada</h3>
+                        <p class="descricao">Pão, carne, queijo, alface, tomate e molho</p>
+                        <p class="preco">R$ 20,00</p>
+                        <button onclick="abrirModal('X-Salada', 20)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- X-BACON -->
+                <div class="card-hamburguer">
+                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400" alt="X-Bacon">
+                    <div class="info">
+                        <h3>X-Bacon</h3>
+                        <p class="descricao">Pão, carne, bacon, queijo e molho</p>
+                        <p class="preco">R$ 24,00</p>
+                        <button onclick="abrirModal('X-Bacon', 24)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- X-TUDO -->
+                <div class="card-hamburguer">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400" alt="X-Tudo">
+                    <div class="info">
+                        <h3>X-Tudo</h3>
+                        <p class="descricao">Pão, 2 carnes, bacon, ovo, queijo, presunto, alface, tomate</p>
+                        <p class="preco">R$ 28,00</p>
+                        <button onclick="abrirModal('X-Tudo', 28)" class="btn-pedido">
+                            <i class="fas fa-plus"></i> Personalizar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE PERSONALIZAÇÃO -->
+    <div id="modalPersonalizar" class="modal">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h3 id="nomeHamburguer">Personalizar Hambúrguer</h3>
+                <button onclick="fecharModal()" class="btn-fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <h4><i class="fas fa-plus-circle"></i> Adicionais Disponíveis:</h4>
+                <div id="listaAdicionais" class="lista-adicionais">
+                    <!-- Adicionais carregados dinamicamente -->
+                </div>
+
+                <div class="observacoes">
+                    <h4><i class="fas fa-comment"></i> Observações:</h4>
+                    <textarea id="observacoes" placeholder="Ex: Sem cebola, pão tostado..."></textarea>
+                </div>
+
+                <div class="resumo-pedido">
+                    <div class="total">
+                        <span>Total:</span>
+                        <span id="precoTotal">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="adicionarAoCarrinho()" class="btn-confirmar">
+                    <i class="fas fa-check"></i> Adicionar ao Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRINHO -->
+    <div id="carrinho" class="carrinho">
+        <div class="carrinho-header">
+            <h3><i class="fas fa-shopping-bag"></i> Seu Pedido</h3>
+            <button onclick="fecharCarrinho()" class="btn-fechar-carrinho">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div id="itensCarrinho" class="itens-carrinho">
+            <!-- Itens adicionados -->
+        </div>
+
+        <div class="carrinho-footer">
+            <div class="total-carrinho">
+                <span>Total do Pedido:</span>
+                <span id="totalCarrinho">R$ 0,00</span>
+            </div>
+
+            <div class="dados-cliente">
+                <input type="text" id="nomeCliente" placeholder="Seu nome" required>
+                <input type="tel" id="telefoneCliente" placeholder="Seu telefone" required>
+                <select id="tipoEntrega">
+                    <option value="retirada">Retirar no Local</option>
+                    <option value="entrega">Delivery</option>
+                </select>
+                <textarea id="enderecoCliente" placeholder="Endereço completo (se for delivery)"></textarea>
+            </div>
+
+            <button onclick="finalizarPedido()" class="btn-finalizar">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTÃO CARRINHO FLUTUANTE -->
+    <button onclick="abrirCarrinho()" class="btn-carrinho-flutuante" id="btnCarrinho">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="contadorCarrinho">0</span>
+    </button>
+
+    <!-- LINK PAINEL ADMIN -->
+    <div class="link-admin">
+        <a href="admin.html" target="_blank">
+            <i class="fas fa-cog"></i> Área do Administrador
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

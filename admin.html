@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Burger King</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="telaLogin" class="tela-login">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-lock"></i>
+                <h2>Área Restrita</h2>
+            </div>
+            <p class="login-subtitulo">Painel de Controle do Administrador</p>
+
+            <form onsubmit="fazerLogin(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="usuario" placeholder="Usuário" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    <button type="button" class="toggle-senha" onclick="toggleSenha()">
+                        <i class="fas fa-eye" id="iconeSenha"></i>
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+
+            <p id="mensagemErro" class="mensagem-erro"></p>
+
+            <div class="login-info">
+                <p><strong>Demo:</strong> Usuário: <code>admin</code> | Senha: <code>123456</code></p>
+            </div>
+
+            <a href="index.html" class="btn-voltar-site">
+                <i class="fas fa-arrow-left"></i> Voltar para o Site
+            </a>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO (ESCONDIDO ATÉ LOGIN) -->
+    <div id="painelAdmin" class="painel-admin" style="display: none;">
+
+        <!-- HEADER ADMIN -->
+        <header class="admin-header">
+            <div class="admin-logo">
+                <i class="fas fa-cog"></i>
+                <h1>Painel Administrativo</h1>
+            </div>
+            <div class="admin-usuario">
+                <span><i class="fas fa-user-circle"></i> Administrador</span>
+                <button onclick="fazerLogout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- MENU LATERAL -->
+        <div class="admin-container">
+            <nav class="admin-menu">
+                <a href="#adicionais" class="menu-item active" onclick="mostrarSecao('adicionais')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Adicionais</span>
+                </a>
+                <a href="#hamburgueres" class="menu-item" onclick="mostrarSecao('hamburgueres')">
+                    <i class="fas fa-hamburger"></i>
+                    <span>Hambúrgueres</span>
+                </a>
+                <a href="#config" class="menu-item" onclick="mostrarSecao('config')">
+                    <i class="fas fa-cogs"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <!-- SEÇÃO ADICIONAIS -->
+                <section id="secaoAdicionais" class="secao-admin">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-plus-circle"></i> Gerenciar Adicionais</h2>
+                        <p>Adicione, edite ou remova adicionais dos hambúrgueres</p>
+                    </div>
+
+                    <!-- FORMULÁRIO NOVO ADICIONAL -->
+                    <div class="card-form">
+                        <h3><i class="fas fa-plus"></i> Novo Adicional</h3>
+                        <form onsubmit="adicionarAdicional(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Adicional</label>
+                                    <input type="text" id="nomeAdicional" placeholder="Ex: Carne Extra" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preço (R$)</label>
+                                    <input type="number" id="precoAdicional" placeholder="5.00" step="0.01" min="0"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- LISTA DE ADICIONAIS -->
+                    <div class="card-lista">
+                        <h3><i class="fas fa-list"></i> Adicionais Cadastrados</h3>
+                        <div id="listaAdicionaisAdmin" class="lista-itens">
+                            <!-- Lista carregada via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO HAMBURGUERES -->
+                <section id="secaoHamburgueres" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-hamburger"></i> Gerenciar Hambúrgueres</h2>
+                        <p>Em breve: Cadastro de novos hambúrgueres</p>
+                    </div>
+
+                    <div class="em-breve">
+                        <i class="fas fa-tools"></i>
+                        <p>Funcionalidade em desenvolvimento</p>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO CONFIGURAÇÕES -->
+                <section id="secaoConfig" class="secao-admin" style="display: none;">
+                    <div class="secao-header">
+                        <h2><i class="fas fa-cogs"></i> Configurações</h2>
+                        <p>Configurações do sistema</p>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-clock"></i> Horário de Funcionamento</h3>
+                        <form onsubmit="salvarHorario(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Abertura</label>
+                                    <input type="time" id="horaAbertura" value="18:00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Fechamento</label>
+                                    <input type="time" id="horaFechamento" value="23:00">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-save"></i> Salvar Horário
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-form">
+                        <h3><i class="fas fa-phone"></i> WhatsApp do Estabelecimento</h3>
+                        <form onsubmit="salvarWhatsApp(event)">
+                            <div class="form-group">
+                                <label>Número do WhatsApp</label>
+                                <input type="tel" id="numeroWhatsApp" placeholder="558698233667" required>
+                                <small>Formato: 55 + DDD + Número (sem espaços)</small>
+                            </div>
+                            <button type="submit" class="btn-salvar">
+                                <i class="fas fa-save"></i> Salvar WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // DADOS DE LOGIN (Em produção, isso seria no servidor!)
+        const USUARIO_PADRAO = 'admin';
+        const SENHA_PADRAO = '123456';
+
+        // DADOS DOS ADICIONAIS (Armazenados no navegador)
+        let adicionais = JSON.parse(localStorage.getItem('adicionais')) || [
+            { id: 1, nome: 'Carne Extra', preco: 5.00 },
+            { id: 2, nome: 'Queijo Extra', preco: 3.00 },
+            { id: 3, nome: 'Bacon', preco: 4.00 },
+            { id: 4, nome: 'Ovo', preco: 2.00 },
+            { id: 5, nome: 'Molho Caseiro', preco: 1.50 },
+            { id: 6, nome: 'Geleia de Uva', preco: 2.50 }
+        ];
+
+        // LOGIN
+        function fazerLogin(event) {
+            event.preventDefault();
+            const usuario = document.getElementById('usuario').value;
+            const senha = document.getElementById('senha').value;
+
+            if (usuario === USUARIO_PADRAO && senha === SENHA_PADRAO) {
+                document.getElementById('telaLogin').style.display = 'none';
+                document.getElementById('painelAdmin').style.display = 'block';
+                carregarAdicionais();
+            } else {
+                document.getElementById('mensagemErro').textContent = 'Usuário ou senha incorretos!';
+            }
+        }
+
+        // LOGOUT
+        function fazerLogout() {
+            document.getElementById('telaLogin').style.display = 'flex';
+            document.getElementById('painelAdmin').style.display = 'none';
+            document.getElementById('usuario').value = '';
+            document.getElementById('senha').value = '';
+        }
+
+        // TOGGLE SENHA
+        function toggleSenha() {
+            const input = document.getElementById('senha');
+            const icone = document.getElementById('iconeSenha');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icone.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icone.className = 'fas fa-eye';
+            }
+        }
+
+        // MOSTRAR SEÇÃO
+        function mostrarSecao(secao) {
+            document.querySelectorAll('.secao-admin').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+
+            document.getElementById('secao' + secao.charAt(0).toUpperCase() + secao.slice(1)).style.display = 'block';
+            event.target.closest('.menu-item').classList.add('active');
+        }
+
+        // CARREGAR ADICIONAIS
+        function carregarAdicionais() {
+            const lista = document.getElementById('listaAdicionaisAdmin');
+            lista.innerHTML = '';
+
+            adicionais.forEach(adicional => {
+                const item = document.createElement('div');
+                item.className = 'item-adicional';
+                item.innerHTML = `
+                    <div class="item-info">
+                        <strong>${adicional.nome}</strong>
+                        <span>R$ ${adicional.preco.toFixed(2)}</span>
+                    </div>
+                    <div class="item-acoes">
+                        <button onclick="editarAdicional(${adicional.id})" class="btn-editar">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="removerAdicional(${adicional.id})" class="btn-remover">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                lista.appendChild(item);
+            });
+        }
+
+        // ADICIONAR ADICIONAL
+        function adicionarAdicional(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeAdicional').value;
+            const preco = parseFloat(document.getElementById('precoAdicional').value);
+
+            const novoId = adicionais.length > 0 ? Math.max(...adicionais.map(a => a.id)) + 1 : 1;
+            adicionais.push({ id: novoId, nome, preco });
+
+            localStorage.setItem('adicionais', JSON.stringify(adicionais));
+            carregarAdicionais();
+
+            document.getElementById('nomeAdicional').value = '';
+            document.getElementById('precoAdicional').value = '';
+
+            alert('Adicional adicionado com sucesso!');
+        }
+
+        // REMOVER ADICIONAL
+        function removerAdicional(id) {
+            if (confirm('Tem certeza que deseja remover este adicional?')) {
+                adicionais = adicionais.filter(a => a.id !== id);
+                localStorage.setItem('adicionais', JSON.stringify(adicionais));
+                carregarAdicionais();
+            }
+        }
+
+        // EDITAR ADICIONAL
+        function editarAdicional(id) {
+            const adicional = adicionais.find(a => a.id === id);
+            const novoNome = prompt('Novo nome:', adicional.nome);
+            const novoPreco = prompt('Novo preço:', adicional.preco);
+
+            if (novoNome && novoPreco) {
+                adicional.nome = novoNome;
+                adicional.preco = parseFloat(novoPreco);
+                localStorage.setItem('adicionais', JSON.stringify(adicionais));
+                carregarAdicionais();
+            }
+        }
+
+        // SALVAR HORÁRIO
+        function salvarHorario(event) {
+            event.preventDefault();
+            const abertura = document.getElementById('horaAbertura').value;
+            const fechamento = document.getElementById('horaFechamento').value;
+
+            localStorage.setItem('horarioFuncionamento', JSON.stringify({ abertura, fechamento }));
+            alert('Horário salvo com sucesso!');
+        }
+
+        // SALVAR WHATSAPP
+        function salvarWhatsApp(event) {
+            event.preventDefault();
+            const numero = document.getElementById('numeroWhatsApp').value;
+
+            localStorage.setItem('whatsAppEstabelecimento', numero);
+            alert('Número do WhatsApp salvo!');
+        }
+
+        // CARREGAR CONFIGURAÇÕES SALVAS
+        window.onload = function () {
+            const horario = JSON.parse(localStorage.getItem('horarioFuncionamento'));
+            if (horario) {
+                document.getElementById('horaAbertura').value = horario.abertura;
+                document.getElementById('horaFechamento').value = horario.fechamento;
+            }
+
+            const whatsapp = localStorage.getItem('whatsAppEstabelecimento');
+            if (whatsapp) {
+                document.getElementById('numeroWhatsApp').value = whatsapp;
+            }
+        };
+    </script>
+
+</body>
+
+</html>
