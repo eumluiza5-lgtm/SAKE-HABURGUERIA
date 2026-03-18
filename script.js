@@ -196,7 +196,7 @@ function finalizarPedido() {
     }
 
     // Montar mensagem
-    let mensagem = `🍔 *NOVO PEDIDO - BURGER KING*\\n\\n`;
+    let mensagem = `🍔 *NOVO PEDIDO - SAKE HAMBURGUERIA*\\n\\n`;
     mensagem += `👤 *Cliente:* ${nome}\\n`;
     mensagem += `📞 *Telefone:* ${telefone}\\n`;
     mensagem += `🚚 *Entrega:* ${tipoEntrega === 'retirada' ? 'Retirada no Local' : 'Delivery'}\\n`;
